@@ -6,8 +6,6 @@
 #include "boot_logo.cpp"
 #include <Preferences.h>
 
-// prefs.send("VarName", 56);
-// prefs.get("VarName");
 
 // Test codes
 #include "test_ACS712.h"
@@ -154,7 +152,6 @@ uint8_t logic_findLowestVoltageBattery();
 void setup() {
   //Serial.begin(115200);
   pref.begin("batchII",false);
-  //setCpuFrequencyMhz(80); // Less power consumption
 
   // 1. Display n boot logo
   setup_display();
@@ -201,39 +198,32 @@ void setup() {
   display.display();
   delay(100);
 
-  // 5. Ending, message?
+  // 5. Ending
   display.setCursor(65, 0 + 32);
   display.print("----------");
   display.setCursor(65, 0 + 40);
   display.print("Init done!");
   display.display();
 
-  acs_in = pref.getFloat("acs_in");
-  acs_out = pref.getFloat("acs_out");
-  ratio1 = pref.getFloat("RATIO_R1");
-  ratio2 = pref.getFloat("RATIO_R2");
-  ratio3 = pref.getFloat("RATIO_R3");
-  wire0 = pref.getFloat("WIRE_RES_0");
-  wire1 = pref.getFloat("WIRE_RES_1");
-  wire2 = pref.getFloat("WIRE_RES_2");
-  wire3 = pref.getFloat("WIRE_RES_3");
-  bat1 = pref.getFloat("BAT_RES_1");
-  bat2 = pref.getFloat("BAT_RES_2");
-  bat3 = pref.getFloat("BAT_RES_3");
 
-        sensors.ACS712_IN_ZERO_VOLTAGE = pref.getFloat("acs_in");
-        sensors.ACS712_OUT_ZERO_VOLTAGE = pref.getFloat("acs_out");
-        sensors.RATIO_R1 = pref.getFloat("RATIO_R1");
-        sensors.RATIO_R2 = pref.getFloat("RATIO_R2");
-        sensors.RATIO_R3 = pref.getFloat("RATIO_R3");
-        sensors.WIRE_RES_0 = pref.getFloat("WIRE_RES_0");
-        sensors.WIRE_RES_1 = pref.getFloat("WIRE_RES_1");
-        sensors.WIRE_RES_2= pref.getFloat("WIRE_RES_2");
-        sensors.WIRE_RES_3 = pref.getFloat("WIRE_RES_3");
-        sensors.BAT_RES_1 = pref.getFloat("BAT_RES_1");              
-        sensors.BAT_RES_2 = pref.getFloat("BAT_RES_2");
-        sensors.BAT_RES_3 = pref.getFloat("BAT_RES_3");
-        
+  /* Comment this line on first startup, then uncomment it for 2nd upload */
+  acs_in = pref.getFloat("acs_in");     sensors.ACS712_IN_ZERO_VOLTAGE = pref.getFloat("acs_in");
+  acs_out = pref.getFloat("acs_out");   sensors.ACS712_OUT_ZERO_VOLTAGE = pref.getFloat("acs_out");
+  ratio1 = pref.getFloat("RATIO_R1");   sensors.RATIO_R1 = pref.getFloat("RATIO_R1");
+  ratio2 = pref.getFloat("RATIO_R2");   sensors.RATIO_R2 = pref.getFloat("RATIO_R2");
+  ratio3 = pref.getFloat("RATIO_R3");   sensors.RATIO_R3 = pref.getFloat("RATIO_R3");
+  wire0 = pref.getFloat("WIRE_RES_0");  sensors.WIRE_RES_0 = pref.getFloat("WIRE_RES_0");
+  wire1 = pref.getFloat("WIRE_RES_1");  sensors.WIRE_RES_1 = pref.getFloat("WIRE_RES_1");
+  wire2 = pref.getFloat("WIRE_RES_2");  sensors.WIRE_RES_2= pref.getFloat("WIRE_RES_2");
+  wire3 = pref.getFloat("WIRE_RES_3");  sensors.WIRE_RES_3 = pref.getFloat("WIRE_RES_3");
+  bat1 = pref.getFloat("BAT_RES_1");    sensors.BAT_RES_1 = pref.getFloat("BAT_RES_1");              
+  bat2 = pref.getFloat("BAT_RES_2");    sensors.BAT_RES_2 = pref.getFloat("BAT_RES_2");
+  bat3 = pref.getFloat("BAT_RES_3");    sensors.BAT_RES_3 = pref.getFloat("BAT_RES_3");
+
+
+ 
+  /* Uncomment this line and comment the line above for first startup, then comment it for 2nd upload */
+  /* This code is to send variables to the flash memory, without it, measurement wont work*/
   // pref.putFloat("acs_in", sensors.ACS712_IN_ZERO_VOLTAGE);
   // pref.putFloat("acs_out", sensors.ACS712_OUT_ZERO_VOLTAGE);
   // pref.putFloat("RATIO_R1", sensors.RATIO_R1);
